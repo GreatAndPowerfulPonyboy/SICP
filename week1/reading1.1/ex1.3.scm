@@ -16,9 +16,9 @@
 (sum-of-squares -1 5)
 
 (define (min-of-3 x y z)
-  (cond ((and (< x y) (< x z)) x)
-    ((and (< y x) (< y z)) y)
-    ((and (< z x) (< z y)) z)))
+  (cond ((and (<= x y) (<= x z)) x)
+    ((and (<= y x) (<= y z)) y)
+    ((and (<= z x) (<= z y)) z)))
 
 (min-of-3 11 -9 2)
 
