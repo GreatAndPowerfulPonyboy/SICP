@@ -25,3 +25,8 @@ Icon
 Network Trash Folder
 Temporary Items
 .apdisk
+# Steel repl stuff
+.nrepl-port
+
+# Scratchpads for interacting with the text
+scratchpad.scm
