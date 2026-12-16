@@ -1,9 +1,9 @@
 ;;; Helper procedure to convert types to string
 (define (any->string x)
   (cond ((string? x) x)
-        ((symbol? x) (symbol->string x))
-        ((number? x) (number->string x))
-        (else "")))
+    ((symbol? x) (symbol->string x))
+    ((number? x) (number->string x))
+    (else "")))
 
 ;;; Word Constructors and Predicates
 (define (word . args)
@@ -24,40 +24,40 @@
 ;;; Emptiness Check
 (define (empty? x)
   (if (word? x)
-      (= (string-length (any->string x)) 0)
-      (null? x)))
+    (= (string-length (any->string x)) 0)
+    (null? x)))
 
 ;;; Selectors for Words and Sentences
 (define (first x)
   (if (word? x)
-      (string->symbol (substring (any->string x) 0 1))
-      (car x)))
+    (string->symbol (substring (any->string x) 0 1))
+    (car x)))
 
 (define (butfirst x)
   (if (word? x)
-      (string->symbol (substring (any->string x) 1 (string-length (any->string x))))
-      (cdr x)))
+    (string->symbol (substring (any->string x) 1 (string-length (any->string x))))
+    (cdr x)))
 
 (define bf butfirst)
 
 (define (last x)
   (if (word? x)
-      (let* ((s (any->string x))
-             (len (string-length s)))
-        (string->symbol (substring s (- len 1) len)))
-      (car (reverse x))))
+    (let* ((s (any->string x))
+           (len (string-length s)))
+      (string->symbol (substring s (- len 1) len)))
+    (car (reverse x))))
 
 (define (butlast x)
   (if (word? x)
-      (let* ((s (any->string x))
-             (len (string-length s)))
-        (string->symbol (substring s 0 (- len 1))))
-      (reverse (cdr (reverse x)))))
+    (let* ((s (any->string x))
+           (len (string-length s)))
+      (string->symbol (substring s 0 (- len 1))))
+    (reverse (cdr (reverse x)))))
 
 (define bl butlast)
 
 ;;; Member Function
 (define (member? item seq)
   (cond ((null? seq) #f)
-        ((equal? item (car seq)) #t)
-        (else (member? item (cdr seq)))))
+    ((equal? item (car seq)) #t)
+    (else (member? item (cdr seq)))))
